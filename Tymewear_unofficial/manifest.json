@@ -1,18 +1,18 @@
 {
-  "name": "Tymewear_Unofficial",
-  "version": "1.0",
+  "name": "Tymewear Unofficial",
+  "version": "1.01",
   "author": "Kris Jones",
   "description": "Breathing data from Tymewear VitalPro on Suunto watches",
   "type": "device",
   "usage": "workout",
   "modificationTime": 1770000000,
   "settings": [
-    { "shownName": "Endurance Threshold [L/min]", "path": "end", "type": "float", "min": 10, "max": 300 },
-    { "shownName": "VT1 Threshold [L/min]", "path": "vt1", "type": "float", "min": 10, "max": 300 },
-    { "shownName": "VT2 Threshold [L/min]", "path": "vt2", "type": "float", "min": 10, "max": 300 },
-    { "shownName": "VO2 Max Vent. [L/min]", "path": "vo2max", "type": "float", "min": 10, "max": 300 },
-    { "shownName": "VO2 Max Vent. [L/min]", "path": "vo2max", "type": "float", "min": 10, "max": 300 },
-    { "shownName": "Device ID", "path": "device_id", "type": "string", "maxLength": 16 }
+    { "shownName": "Endurance Threshold [L/min]", "path": "end", "type": "float", "min": 1, "max": 300 },
+    { "shownName": "VT1 Threshold [L/min]", "path": "vt1", "type": "float", "min": 1, "max": 300 },
+    { "shownName": "VT2 Threshold [L/min]", "path": "vt2", "type": "float", "min": 1, "max": 300 },
+    { "shownName": "VO2 Max Vent. [L/min]", "path": "vo2max", "type": "float", "min": 1, "max": 300 },
+    { "shownName": "Smoothing [s]", "path": "smoothing", "type": "int", "min": 1, "max": 60 },
+    { "shownName": "Sensor ID", "path": "device_id", "type": "string"}
   ],
   "out": [
     { "name": "con", "format": "Count_Threedigits" },
@@ -20,10 +20,10 @@
     { "name": "tyme_minute_volume", "format": "OneDecimal_Fourdigits", "log": true, "shownName": "Minute Ventilation" },
     { "name": "tyme_tidal_volume", "format": "TwoDecimal_Fourdigits", "log": true, "shownName": "Tidal Volume" },
     { "name": "tyme_ve_zone", "format": "OneDecimal_Fourdigits", "log": true, "shownName": "Breathing Zone" },
-    { "name": "brpm_av", "format": "OneDecimal_Fourdigits" },
-    { "name": "ve_av", "format": "OneDecimal_Fourdigits" },
-    { "name": "tv_av", "format": "TwoDecimal_Fourdigits" },
-    { "name": "zone_av", "format": "OneDecimal_Fourdigits" }
+    { "name": "brpm_av", "format": "OneDecimal_Fourdigits", "log": true, "shownName": "Smooth Breathing Rate" },
+    { "name": "ve_av", "format": "OneDecimal_Fourdigits", "log": true, "shownName": "Smooth Minute Ventilation" },
+    { "name": "tv_av", "format": "TwoDecimal_Fourdigits", "log": true, "shownName": "Smooth Tidal Volume" },
+    { "name": "zone_av", "format": "OneDecimal_Fourdigits", "log": true, "shownName": "Smooth Zone" }
   ],
   "template": [{ "name": "avg.html" }]
 }

@@ -14,7 +14,7 @@ var prevTimestamp40ms = -1;
 var currentTemplate = "avg";
 
 // Expected device id and helpers for name-based filtering
-var DEFAULT_DEVICE_ID = '87B4';
+var DEFAULT_DEVICE_ID = 'XXXX';
 var expectedDeviceId = DEFAULT_DEVICE_ID;
 var deviceNamePrefix = 'TYME-';
 
@@ -27,7 +27,8 @@ var historyTV = [];
 var historyZone = [];
 
 // Thresholds & Constants
-var END = 124, VT1 = 143, VT2 = 179, VO2MAX = 210;
+var END = 100, VT1 = 120, VT2 = 140, VO2MAX = 160;
+var smoothing = 15; // seconds for averaging
 var TV_CALIBRATION = 0.01;
 var TICK_SECONDS = 0.040;
 var MIN_BREATH_RATE = 4.0;
@@ -126,6 +127,10 @@ var loadSettings = function() {
 
         var uVo2 = localStorage.getItem('vo2max');
         if (uVo2 !== null) VO2MAX = parseFloat(uVo2);
+
+        var uSmoothing = localStorage.getItem('smoothing');
+        if (uSmoothing !== null) smoothing = parseInt(uSmoothing);
+
     } catch (e) {
         // ignore and keep defaults
     }
@@ -218,14 +223,14 @@ function evaluate(input, output) {
     }
 
     if (state >= 3) {
-        // Push current values to history (15 seconds = 15 samples)
+        // Push current values to history (smoothing seconds = smoothing samples)
         historyVE.push(current_ve);
         historyBRPM.push(current_brpm);
         historyTV.push(current_tv);
         historyZone.push(current_zone);
 
-        // Keep only the last 15 samples
-        if (historyVE.length > 15) {
+        // Keep only the last smoothing samples
+        if (historyVE.length > smoothing) {
             historyVE.shift();
             historyBRPM.shift();
             historyTV.shift();

@@ -168,28 +168,22 @@ var buildNameSearchParams = function(deviceId) {
     } catch (e) { return null; }
 };
 
-var connecting = false;
-
 var connect = function () {
-    if (connecting) return;
-
     var p1 = searchParam;
     var p2 = searchParam;
-
-    if (expectedDeviceId && expectedDeviceId !== DEFAULT_DEVICE_ID) {
+    if (expectedDeviceId) {
         var sp = buildNameSearchParams(expectedDeviceId);
-        if (sp) {
+        if (sp && sp.p1 && sp.p2) {
             p1 = sp.p1;
             p2 = sp.p2;
         }
     }
 
-    connecting = true;
     connectionId = appConn.connect(
         1,
         bleEventHandler,
-        p1,
-        p2
+        p1, // primary search param
+        p2  // backup filter
     );
 };
 
@@ -266,20 +260,13 @@ function evaluate(input, output) {
 // --- Event Routing ---
 
 var bleEventHandler = function (cid, eventId, data) {
-    if (connectionId !== undefined && cid !== connectionId) return;
-
     switch (eventId) {
-        case 100: // connected
-            connecting = false;
+        case 100:
             state = 1;
             break;
-
-        case 101: // disconnected
-            connecting = false;
-            registered = 0;
-            connectionId = undefined;
-            prevTimestamp40ms = -1;
+        case 101:
             state = 0; // evaluate() will try connect again
+            registered = 0;
             break;
 
         case 107:

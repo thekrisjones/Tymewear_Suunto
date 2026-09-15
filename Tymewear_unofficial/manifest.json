@@ -1,6 +1,6 @@
 {
   "name": "Tymewear Unofficial",
-  "version": "1.02",
+  "version": "1.04",
   "author": "Kris Jones",
   "description": "Breathing data from Tymewear VitalPro on Suunto watches",
   "type": "device",

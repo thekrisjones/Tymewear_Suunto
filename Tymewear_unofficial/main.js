@@ -168,22 +168,28 @@ var buildNameSearchParams = function(deviceId) {
     } catch (e) { return null; }
 };
 
+var connecting = false;
+
 var connect = function () {
+    if (connecting) return;
+
     var p1 = searchParam;
     var p2 = searchParam;
-    if (expectedDeviceId) {
+
+    if (expectedDeviceId && expectedDeviceId !== DEFAULT_DEVICE_ID) {
         var sp = buildNameSearchParams(expectedDeviceId);
-        if (sp && sp.p1 && sp.p2) {
+        if (sp) {
             p1 = sp.p1;
             p2 = sp.p2;
         }
     }
 
+    connecting = true;
     connectionId = appConn.connect(
         1,
         bleEventHandler,
-        p1, // primary search param
-        p2  // backup filter
+        p1,
+        p2
     );
 };
 
@@ -260,23 +266,33 @@ function evaluate(input, output) {
 // --- Event Routing ---
 
 var bleEventHandler = function (cid, eventId, data) {
+    if (connectionId !== undefined && cid !== connectionId) return;
+
     switch (eventId) {
-        case 100:
+        case 100: // connected
+            connecting = false;
             state = 1;
             break;
-        case 101:
-            state = 0;
+
+        case 101: // disconnected
+            connecting = false;
             registered = 0;
+            connectionId = undefined;
+            prevTimestamp40ms = -1;
+            state = 0; // evaluate() will try connect again
             break;
+
         case 107:
             registered = 1;
             state = 2;
             break;
+
         case 109:
             state = 3;
             break;
+
         case 106:
-            if (cid === charId && data && data.length >= 17) {
+            if (data && data.length >= 17) {
                 parseBreathingPacket(data);
             }
             break;

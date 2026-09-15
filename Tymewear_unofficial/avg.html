@@ -13,24 +13,28 @@
 
     <div id="zone-box" style="position:absolute; top:0%; left:0%; width:100%; height:15%; border-radius:10px; background-color:#525552;"></div>
 
-    <div class="sp-t-s cm-mid" style="top:18%; left:5%; width:45%; text-align:center;">VE</div>
-    <div class="sp-d-l f-num" style="top:20%; left:5%; width:45%; text-align:center;">
+    <div class="sp-t-s cm-mid" style="top:16%; left:5%; width:45%; text-align:center;">VE</div>
+    <div class="sp-d-l f-num" style="top:18%; left:5%; width:45%; text-align:center;">
       <eval input="/Zapp/{zapp_index}/Output/ve_av" outputFormat="Count_Threedigits" default="--"/>
     </div>
     
-    <div class="sp-t-s cm-mid" style="top:18%; left:50%; width:45%; text-align:center;">BR</div>
-    <div class="sp-d-l f-num" style="top:20%; left:50%; width:45%; text-align:center;">
+    <div class="sp-t-s cm-mid" style="top:16%; left:50%; width:45%; text-align:center;">BR</div>
+    <div class="sp-d-l f-num" style="top:18%; left:50%; width:45%; text-align:center;">
       <eval input="/Zapp/{zapp_index}/Output/brpm_av" outputFormat="Count_Twodigits" default="--"/>
     </div>
 
-    <div class="sp-t-s cm-mid" style="top:50%; left:5%; width:45%; text-align:center;">TV</div>
-    <div class="sp-d-l f-num" style="top:52%; left:5%; width:45%; text-align:center;">
+    <div class="sp-t-s cm-mid" style="top:45%; left:5%; width:45%; text-align:center;">TV</div>
+    <div class="sp-d-l f-num" style="top:47%; left:5%; width:45%; text-align:center;">
       <eval input="/Zapp/{zapp_index}/Output/tv_av" outputFormat="TwoDecimal_Fourdigits" default="--"/>
     </div>
 
-    <div class="sp-t-s cm-mid" style="top:50%; left:50%; width:45%; text-align:center;">ZONE</div>
-    <div class="sp-d-l f-num" style="top:52%; left:50%; width:45%; text-align:center;">
+    <div class="sp-t-s cm-mid" style="top:45%; left:50%; width:45%; text-align:center;">ZONE</div>
+    <div class="sp-d-l f-num" style="top:47%; left:50%; width:45%; text-align:center;">
       <eval input="/Zapp/{zapp_index}/Output/zone_av" outputFormat="OneDecimal_Fourdigits" default="--"/>
+    </div>
+
+    <div class="sp-d-m f-num" style="top:75%; left:25%; width:50%; text-align:center;">
+      <eval input="/Activity/Activity/-1/Duration/Current" outputFormat="Duration_Accurate" default="--"/>
     </div>
   </div>
 </uiView>
